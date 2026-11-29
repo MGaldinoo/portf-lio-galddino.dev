@@ -23,6 +23,16 @@
 </head>
 
 <body>
+  <!-- Welcome message shown when the page loads / Mensagem de boas-vindas ao carregar a página -->
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <p class="welcome-small">Welcome to Galddino.Dev</p>
+      <h2 id="welcome-title">Hi, I'm Matheus.</h2>
+      <p>Have a look at the projects I've built. Click any screenshot to see it in full.</p>
+      <button type="button" class="btn main" id="welcome-close">Enter the portfolio</button>
+    </div>
+  </div>
+
   <!-- Decorative background / Fundo decorativo -->
   <div class="bg" aria-hidden="true">
     <i></i>
@@ -141,6 +151,7 @@
     <section class="sec" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <h2 class="t rv projects-title" id="projects-title">Projects</h2>
+        <p class="hint rv">Click any screenshot to view it in full.</p>
 
         <!-- Featured project / Projeto em destaque -->
         <article class="row feat rv">
@@ -176,12 +187,12 @@
         </article>
 
         <article class="row  rv">
-          <figure class="shot gallery g3"><img src="imagens/softlink-1.jpg" alt="Softlink homepage with a light hero section and a router illustration" loading="lazy"><img src="imagens/softlink-2.jpg" alt="Softlink homepage in a bold orange version" loading="lazy"><img src="imagens/softlink-3.jpg" alt="Softlink plans page in a dark blue version with three speed plans" loading="lazy"></figure>
+          <figure class="shot gallery g3"><img src="imagens/softlink-3.jpg" alt="Softlink plans page in a dark blue version with three speed plans: 200, 300 and 600 MB" loading="lazy"><img src="imagens/softlink-1.jpg" alt="Softlink homepage with a light hero section and a router illustration" loading="lazy"><img src="imagens/softlink-2.jpg" alt="Softlink homepage in a bold orange version" loading="lazy"></figure>
           <section class="project-info">
             <span class="n">Landing page</span>
             <h3>Softlink</h3>
-            <p>Three design directions for a fiber-optic internet provider website: a light and clean hero, a bold orange version, and a dark plans page comparing 200, 300 and 600 MB.</p>
-            <ul class="tags" aria-label="Project technologies"><li class="ac">Web project</li><li>Landing page</li><li>Responsive</li><li>Design</li></ul>
+            <p>Three design directions for a fiber-optic internet provider website. The featured version is the dark plans page, which compares 200, 300 and 600 MB; the light and orange homepages are alternatives.</p>
+            <ul class="tags" aria-label="Project technologies"><li class="ac">Featured</li><li>Web project</li><li>Landing page</li><li>Responsive</li><li>Design</li></ul>
           </section>
         </article>
 
