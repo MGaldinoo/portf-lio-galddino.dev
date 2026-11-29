@@ -195,3 +195,116 @@
     revealObserver.observe(element);
   });
 })();
+
+
+// ==================================================
+// Image viewer (lightbox) / Visualizador de imagens
+// ==================================================
+(function () {
+  "use strict";
+
+  var thumbs = Array.from(document.querySelectorAll(".shot img"));
+  if (!thumbs.length) { return; }
+
+  var box = document.createElement("div");
+  box.className = "lb";
+  box.hidden = true;
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Image viewer");
+  box.innerHTML =
+    '<button type="button" class="lb-x" aria-label="Close">&times;</button>' +
+    '<button type="button" class="lb-p" aria-label="Previous image">&lsaquo;</button>' +
+    '<figure class="lb-f"><img alt=""><figcaption></figcaption></figure>' +
+    '<button type="button" class="lb-n" aria-label="Next image">&rsaquo;</button>';
+  document.body.appendChild(box);
+
+  var bigImage = box.querySelector(".lb-f img");
+  var caption = box.querySelector("figcaption");
+  var group = [];
+  var index = 0;
+  var lastFocus = null;
+
+  // Show one image of the current project / Mostra uma imagem do projeto atual
+  function show(i) {
+    index = (i + group.length) % group.length;
+    bigImage.src = group[index].currentSrc || group[index].src;
+    bigImage.alt = group[index].alt;
+    caption.textContent = group[index].alt + (group.length > 1 ? "  (" + (index + 1) + " / " + group.length + ")" : "");
+  }
+
+  function open(img) {
+    group = Array.from(img.closest(".shot").querySelectorAll("img"));
+    lastFocus = document.activeElement;
+    box.classList.toggle("single", group.length < 2);
+    show(group.indexOf(img));
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    box.querySelector(".lb-x").focus();
+  }
+
+  function close() {
+    box.hidden = true;
+    bigImage.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+
+  thumbs.forEach(function (img) {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.title = "Click to view in full";
+    img.addEventListener("click", function () { open(img); });
+    img.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(img); }
+    });
+  });
+
+  box.querySelector(".lb-x").addEventListener("click", close);
+  box.querySelector(".lb-p").addEventListener("click", function () { show(index - 1); });
+  box.querySelector(".lb-n").addEventListener("click", function () { show(index + 1); });
+
+  // Clicking the dark background closes the viewer / Clicar no fundo fecha o visualizador
+  box.addEventListener("click", function (event) {
+    if (event.target === box || event.target.classList.contains("lb-f")) { close(); }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (box.hidden) { return; }
+    if (event.key === "Escape") { close(); }
+    if (event.key === "ArrowLeft" && group.length > 1) { show(index - 1); }
+    if (event.key === "ArrowRight" && group.length > 1) { show(index + 1); }
+  });
+})();
+
+// ==================================================
+// Welcome message / Mensagem de boas-vindas
+// ==================================================
+(function () {
+  "use strict";
+
+  var welcome = document.getElementById("welcome");
+  var closeButton = document.getElementById("welcome-close");
+  if (!welcome || !closeButton) { return; }
+
+  var timer = null;
+
+  // Fade the message out and give the page back / Some com a mensagem e libera a página
+  function dismiss() {
+    window.clearTimeout(timer);
+    welcome.classList.add("out");
+    document.body.style.overflow = "";
+    window.setTimeout(function () { welcome.hidden = true; }, 700);
+  }
+
+  document.body.style.overflow = "hidden";
+  closeButton.focus();
+  closeButton.addEventListener("click", dismiss);
+  welcome.addEventListener("click", function (event) { if (event.target === welcome) { dismiss(); } });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !welcome.hidden) { dismiss(); }
+  });
+
+  // Closes by itself after a few seconds / Fecha sozinha após alguns segundos
+  timer = window.setTimeout(dismiss, 4500);
+})();
